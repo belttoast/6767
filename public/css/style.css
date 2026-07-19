@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Premium Light Theme Color Palette */
+    --bg-dark: #f8fafc; /* Clean slate-50 background */
+    --card-bg: #ffffff; /* Solid white card */
+    --card-border: #e2e8f0; /* Slate-200 border */
+    --text-primary: #0f172a; /* Slate-900 for primary headings */
+    --text-secondary: #475569; /* Slate-600 for body copy */
+    --text-muted: #94a3b8; /* Slate-400 for helper/muted text */
+    
+    /* Accents - User Flow (Indigo/Cyan) */
+    --primary: #4f46e5; /* Indigo-600 */
+    --primary-glow: rgba(79, 70, 229, 0.15);
+    --secondary: #0891b2; /* Cyan-600 */
+    --secondary-glow: rgba(8, 145, 178, 0.15);
+    --accent-gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+    
+    /* Accents - Admin Flow (Amber/Crimson) */
+    --admin-primary: #d97706; /* Amber-600 */
+    --admin-primary-glow: rgba(217, 119, 6, 0.15);
+    --admin-secondary: #dc2626; /* Red-600 */
+    --admin-gradient: linear-gradient(135deg, var(--admin-primary), var(--admin-secondary));
+
+    /* Legible Status Colors for Light Theme */
+    --status-pending: #b45309; /* Amber-700 */
+    --status-pending-bg: #fef3c7; /* Amber-100 */
+    --status-approved: #047857; /* Emerald-700 */
+    --status-approved-bg: #d1fae5; /* Emerald-100 */
+    --status-rejected: #b91c1c; /* Red-700 */
+    --status-rejected-bg: #fee2e2; /* Red-100 */
+
+    /* Fonts */
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Transitions & Shadows */
+    --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow-neon: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05), 0 0 0 1px var(--card-border);
+    --shadow-primary: 0 4px 14px 0 rgba(79, 70, 229, 0.3);
+    --shadow-admin: 0 4px 14px 0 rgba(217, 119, 6, 0.3);
+}
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Simplified background - completely flat clean background, no glows/blurs */
+
+/* Card Panel Styling */
+.glass-panel {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-neon);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.95rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--accent-gradient);
+    color: white;
+    box-shadow: var(--shadow-primary);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px 0 rgba(79, 70, 229, 0.4);
+}
+
+.btn-admin {
+    background: var(--admin-gradient);
+    color: white;
+    box-shadow: var(--shadow-admin);
+}
+
+.btn-admin:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px 0 rgba(217, 119, 6, 0.4);
+}
+
+.btn-secondary {
+    background: #ffffff;
+    border: 1px solid #d1d5db; /* Gray-300 */
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+}
+
+.btn-danger {
+    background: var(--status-rejected-bg);
+    border: 1px solid rgba(185, 28, 28, 0.2);
+    color: var(--status-rejected);
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Form Inputs */
+.form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: var(--transition-smooth);
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background: #ffffff;
+    border: 1px solid #cbd5e1; /* slate-300 */
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* Admin screen focuses */
+.admin-theme .form-control:focus {
+    border-color: var(--admin-primary);
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+}
+
+/* Toasts / Notifications */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    color: white;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transform: translateX(120%);
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+    min-width: 280px;
+    max-width: 400px;
+}
+
+.toast.show {
+    transform: translateX(0);
+}
+
+.toast-success {
+    background: #065f46; /* Emerald-800 */
+    border-left: 5px solid #10b981;
+}
+
+.toast-error {
+    background: #991b1b; /* Red-800 */
+    border-left: 5px solid #ef4444;
+}
+
+.toast-info {
+    background: #1e3a8a; /* Blue-800 */
+    border-left: 5px solid #3b82f6;
+}
+
+.toast-warning {
+    background: #78350f; /* Amber-800 */
+    border-left: 5px solid #f59e0b;
+}
+
+/* Badge styles */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-pending {
+    background: var(--status-pending-bg);
+    color: var(--status-pending);
+    border: 1px solid rgba(180, 83, 9, 0.2);
+}
+
+.badge-approved {
+    background: var(--status-approved-bg);
+    color: var(--status-approved);
+    border: 1px solid rgba(4, 120, 87, 0.2);
+}
+
+.badge-rejected {
+    background: var(--status-rejected-bg);
+    color: var(--status-rejected);
+    border: 1px solid rgba(185, 28, 28, 0.2);
+}
+
+/* Navigation Utilities */
+.logo {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.5rem;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.admin-theme .logo {
+    background: var(--admin-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

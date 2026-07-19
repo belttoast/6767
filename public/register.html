@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration - Secure Gateway</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+    <div class="toast-container" id="toast-container"></div>
+
+    <div class="auth-wrapper">
+        <div class="glass-panel auth-card" id="auth-card">
+            <div class="auth-header">
+                <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                    User Portal
+                </div>
+                <h2 class="auth-title">Create Account</h2>
+                <p class="auth-subtitle">Already have an account? <a href="/">Sign in here</a></p>
+            </div>
+
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Choose a username" required minlength="3" autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="pin" class="form-label">Create Security PIN (4-6 digits)</label>
+                    <input type="password" id="pin" class="form-control" pattern="[0-9]*" inputmode="numeric" placeholder="Enter numeric PIN" required maxlength="6" autocomplete="new-password">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-pin" class="form-label">Confirm PIN</label>
+                    <input type="password" id="confirm-pin" class="form-control" pattern="[0-9]*" inputmode="numeric" placeholder="Confirm numeric PIN" required maxlength="6" autocomplete="new-password">
+                </div>
+
+                <button type="submit" class="btn btn-primary submit-btn" id="submit-btn">
+                    Register Account <span>→</span>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <a href="/">← Return to Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script>
+        // Check session, redirect if already logged in
+        checkSessionAndRedirect('user', '/dashboard.html');
+
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const usernameInput = document.getElementById('username');
+            const pinInput = document.getElementById('pin');
+            const confirmPinInput = document.getElementById('confirm-pin');
+            const submitBtn = document.getElementById('submit-btn');
+
+            const username = usernameInput.value.trim();
+            const password = pinInput.value; // Represented as password in backend API
+            const confirmPassword = confirmPinInput.value;
+
+            // Frontend validations
+            if (password !== confirmPassword) {
+                showToast('PINs do not match.', 'error');
+                return;
+            }
+
+            if (!/^\d{4,6}$/.test(password)) {
+                showToast('PIN must be numeric and between 4 to 6 digits long.', 'error');
+                return;
+            }
+
+            // UI feedback
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = 'Registering...';
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    displayRegistrationSuccess(username);
+                } else {
+                    showToast(data.message || 'Registration failed.', 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Register Account <span>→</span>';
+                }
+            } catch (err) {
+                console.error('Error during register:', err);
+                showToast('A connection error occurred. Please try again.', 'error');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Register Account <span>→</span>';
+            }
+        });
+
+        // Show status screen on successful registration
+        function displayRegistrationSuccess(username) {
+            const authCard = document.getElementById('auth-card');
+            authCard.innerHTML = `
+                <div class="status-container">
+                    <h2 class="status-title">Registration Submitted</h2>
+                    <p class="status-message">
+                        Thank you, <strong>${username}</strong>! Your registration request was received and is currently <strong>pending approval</strong> from the system administrator.
+                    </p>
+                    <p class="status-message" style="font-size: 0.85rem; color: var(--text-muted);">
+                        Once approved, you will be able to log in with your PIN to access the dashboard.
+                    </p>
+                    <button class="btn btn-primary" onclick="window.location.href='/'" style="width: 100%; margin-top: 1rem;">
+                        Go to Login Page
+                    </button>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

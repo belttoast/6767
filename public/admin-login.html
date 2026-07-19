@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Secure Terminal</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body class="admin-theme">
+    <div class="toast-container" id="toast-container"></div>
+
+    <div class="auth-wrapper">
+        <div class="glass-panel auth-card">
+            <div class="auth-header">
+                <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                    Admin Terminal
+                </div>
+                <h2 class="auth-title">Command Center</h2>
+                <p class="auth-subtitle">Verify admin credentials to access panel</p>
+            </div>
+
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label for="username" class="form-label">Admin Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Enter admin username" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Security Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" class="form-control" placeholder="Enter admin password" required autocomplete="current-password">
+                        <button type="button" class="password-toggle" id="password-toggle">Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-admin submit-btn" id="submit-btn">
+                    Access Terminal
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <a href="/">← Return to Gateway</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script>
+        // Check session, redirect if already logged in as admin
+        checkSessionAndRedirect('admin', '/admin-dashboard.html');
+
+        document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const submitBtn = document.getElementById('submit-btn');
+
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value;
+
+            if (!username || !password) {
+                showToast('Please enter credentials.', 'error');
+                return;
+            }
+
+            // UI feedback
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = 'Verifying Credentials...';
+
+            try {
+                const response = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    showToast('Access granted! Redirecting to command center...', 'success');
+                    setTimeout(() => {
+                        window.location.href = '/admin-dashboard.html';
+                    }, 1000);
+                } else {
+                    showToast(data.message || 'Verification failed.', 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Access Terminal';
+                }
+            } catch (err) {
+                console.error('Error during admin login:', err);
+                showToast('A connection error occurred.', 'error');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Access Terminal';
+            }
+        });
+
+        // Toggle password visibility
+        const passwordField = document.getElementById('password');
+        const toggleButton = document.getElementById('password-toggle');
+        toggleButton.addEventListener('click', () => {
+            const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordField.setAttribute('type', type);
+            toggleButton.textContent = type === 'password' ? 'Show' : 'Hide';
+        });
+    </script>
+</body>
+</html>

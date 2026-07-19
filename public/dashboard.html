@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>พอร์ทัลความปลอดภัย - แดชบอร์ด</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <style>
+        /* Premium Styling Overrides */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.05) 0, transparent 45%), 
+                        radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.05) 0, transparent 45%), 
+                        #f8fafc;
+            color: #1e293b;
+        }
+
+        .dash-nav {
+            background: rgba(255, 255, 255, 0.8) !important;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8) !important;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02) !important;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #4f46e5;
+        }
+
+        /* Glassmorphic focal banner */
+        .user-hero {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.8) !important;
+            box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.08), 
+                        0 1px 3px rgba(99, 102, 241, 0.02) !important;
+            border-radius: 24px !important;
+            overflow: visible !important;
+            position: relative;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hero-glow {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.15));
+            filter: blur(80px);
+            opacity: 0.8;
+        }
+
+        #announcement-display {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: #0f172a;
+            font-size: 2.5rem !important;
+            transition: color 0.3s ease;
+        }
+
+        /* Clean Modern Buttons */
+        .btn-toggle-action {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            padding: 0.5rem 1.1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .btn-toggle-action:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+            color: #1e293b;
+            transform: translateY(-1px);
+        }
+
+        .btn-toggle-action.active {
+            background: #4f46e5;
+            color: #ffffff;
+            border-color: #4f46e5;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        /* Dropdown settings & update panels */
+        .banner-dropdown-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-top: 1px dashed #e2e8f0;
+            width: 100%;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            text-align: left;
+            animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .avatar-outline {
+            position: relative;
+            background: linear-gradient(135deg, #4f46e5, #8b5cf6);
+            padding: 2px;
+            border-radius: 50%;
+            box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.2);
+        }
+
+        /* Custom active background class */
+        .user-hero.has-custom-bg {
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+            box-shadow: 0 20px 45px -10px rgba(0,0,0,0.25) !important;
+        }
+
+        .user-hero.has-custom-bg:not(.bg-disabled) {
+            color: #ffffff !important;
+        }
+
+        .user-hero.has-custom-bg:not(.bg-disabled) #announcement-display {
+            background: none !important;
+            -webkit-background-clip: unset !important;
+            -webkit-text-fill-color: #ffffff !important;
+            color: #ffffff !important;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.85) !important;
+        }
+
+        .user-hero.has-custom-bg:not(.bg-disabled) #announcement-meta-row {
+            color: rgba(255, 255, 255, 0.9) !important;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.85) !important;
+        }
+
+        .user-hero.has-custom-bg:not(.bg-disabled) #announcement-meta-row span {
+            color: rgba(255, 255, 255, 0.9) !important;
+        }
+
+        .user-hero.has-custom-bg:not(.bg-disabled) #announcement-top-left-label {
+            color: rgba(255, 255, 255, 0.75) !important;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.85) !important;
+        }
+
+        .user-hero.has-custom-bg:not(.bg-disabled) .avatar-outline {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3) !important;
+        }
+
+        /* Make dropdown panels fully solid white cards when sitting on custom background images */
+        .user-hero.has-custom-bg:not(.bg-disabled) .banner-dropdown-panel {
+            background: #ffffff !important;
+            border-radius: 16px !important;
+            padding: 1.25rem !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+            border-top: none !important;
+            margin-top: 1.5rem !important;
+        }
+        
+        .user-hero.has-custom-bg::after {
+            content: "คลิกพื้นหลังเพื่อปิดรูปภาพ";
+            position: absolute;
+            bottom: 0.65rem;
+            right: 1.25rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: rgba(255, 255, 255, 0.6);
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .user-hero.has-custom-bg.bg-disabled::after {
+            content: "คลิกพื้นหลังเพื่อคืนค่ารูปภาพ";
+            color: rgba(71, 85, 105, 0.4);
+        }
+
+        /* Mobile-First Layout Overrides */
+        @media (max-width: 600px) {
+            .dash-content {
+                padding: 1rem 0.5rem !important;
+            }
+            .user-hero {
+                padding: 2rem 1.25rem !important;
+            }
+            #announcement-display {
+                font-size: 1.85rem !important;
+            }
+            #announcement-meta-row {
+                font-size: 0.95rem !important;
+            }
+            #profile-settings-form > div {
+                flex-direction: column !important;
+                align-items: center !important;
+                gap: 1.25rem !important;
+            }
+            .domain-card {
+                min-width: 260px !important;
+                min-height: 200px !important;
+                border-radius: 0 !important;
+            }
+        }
+
+        /* ===== JJK DOMAIN EXPANSION STYLES ===== */
+        
+        /* Horizontal scrollbar styling */
+        #estimates-list-container::-webkit-scrollbar {
+            height: 6px;
+        }
+        #estimates-list-container::-webkit-scrollbar-track {
+            background: rgba(99, 102, 241, 0.05);
+            border-radius: 10px;
+        }
+        #estimates-list-container::-webkit-scrollbar-thumb {
+            background: linear-gradient(90deg, #6366f1, #7c3aed);
+            border-radius: 10px;
+        }
+
+        /* Guess Card Base */
+        .domain-card {
+            min-width: 320px;
+            max-width: 320px;
+            min-height: 240px;
+            border-radius: 0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            overflow: hidden;
+            scroll-snap-align: center;
+            flex-shrink: 0;
+            cursor: default;
+
+            /* Default white look */
+            background: #ffffff;
+            border: none;
+            border-right: 1px solid #e2e8f0;
+            box-shadow: none;
+        }
+
+        /* Background image overlay for domain cards WITH bg */
+        .domain-card.has-bg {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            cursor: pointer;
+        }
+
+        /* Click-to-disable bg on guess cards */
+        .domain-card.bg-disabled {
+            background-image: none !important;
+            background: #ffffff !important;
+        }
+
+        .domain-card.bg-disabled::before {
+            display: none;
+        }
+
+        .domain-card.has-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.55) 100%);
+            border-radius: 0;
+            z-index: 1;
+        }
+
+
+
+        /* Domain card inner text elements */
+        .domain-card-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            width: 100%;
+        }
+
+        .domain-card .domain-username {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+
+        .domain-card .domain-location-text {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: #1e293b;
+            line-height: 1.25;
+            word-break: break-word;
+            letter-spacing: -0.02em;
+        }
+
+        /* White text when card has bg image */
+        .domain-card.has-bg:not(.bg-disabled) .domain-username {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        .domain-card.has-bg:not(.bg-disabled) .domain-location-text {
+            color: #ffffff;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+        }
+
+        .domain-card .domain-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid rgba(139, 92, 246, 0.5);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #ffffff;
+        }
+
+        .domain-card .domain-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .domain-card .domain-delete-btn {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            z-index: 3;
+            background: rgba(239, 68, 68, 0.85);
+            border: none;
+            color: #ffffff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            line-height: 1;
+        }
+
+        .domain-card .domain-delete-btn:hover {
+            background: #dc2626;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="toast-container" id="toast-container"></div>
+
+    <div class="dashboard-container">
+        <!-- Header Navigation -->
+        <nav class="dash-nav" style="padding: 0.85rem 1.5rem;">
+            <div class="logo" style="font-size: 1.25rem; font-weight: 800;">
+                พอร์ทัลผู้ใช้งาน
+            </div>
+            <div class="nav-actions" style="display: flex; align-items: center; gap: 0.85rem;">
+                <div class="user-profile" style="margin-right: 0.5rem;">
+                    <div id="nav-profile-pic-container" style="width: 32px; height: 32px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--accent-gradient);">
+                        <div class="avatar" id="nav-avatar" style="width: 100%; height: 100%; border-radius: 0; font-size: 0.75rem; font-weight: 700;">U</div>
+                    </div>
+                    <span class="username" id="nav-username" style="font-size: 0.9rem; color: #334155;">กำลังโหลด...</span>
+                </div>
+                <!-- Action Buttons next to Log Out -->
+                <button class="btn-toggle-action" id="toggle-settings-btn" style="padding: 0.35rem 0.75rem; font-size: 0.8rem; border-radius: 8px;">การตั้งค่า</button>
+                <button class="btn btn-secondary btn-sm" id="logout-btn" style="padding: 0.4rem 0.85rem; font-size: 0.8rem; border-radius: 8px; font-weight: 600;">ออกจากระบบ</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dash-content" style="padding: 2.5rem 1rem;">
+            <!-- Active Bulletin Banner Card (Centered Display) -->
+            <div class="glass-panel user-hero" style="padding: 4rem 2.5rem; margin-bottom: 1.25rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+                <div class="hero-glow"></div>
+                
+                <!-- Label on the top left -->
+                <div style="position: absolute; top: 1.25rem; left: 1.5rem; font-size: 0.75rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; color: #94a3b8; user-select: none;" id="announcement-top-left-label">สถานที่ปัจจุบัน</div>
+                
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; width: 100%;">
+                    <!-- Announcement Author's Profile Picture -->
+                    <div class="avatar-outline" id="announcement-poster-avatar-glow">
+                        <div id="announcement-poster-pic-container" style="width: 68px; height: 68px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #ffffff;">
+                            <div class="avatar" id="announcement-poster-avatar" style="width: 100%; height: 100%; border-radius: 0; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; font-weight: 700; background: var(--accent-gradient);">U</div>
+                        </div>
+                    </div>
+
+                    <!-- Active Text Display (Very Big & Centered) -->
+                    <h2 id="announcement-display" style="line-height: 1.2; margin: 0; word-break: break-word; white-space: pre-wrap; text-align: center; width: 100%;">กำลังโหลดประกาศ...</h2>
+                    
+                    <!-- Metadata Info (Enlarged, Inline & Centered) -->
+                    <div id="announcement-meta-row" style="font-size: 1.15rem; color: #64748b; display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; line-height: 1.5; justify-content: center; text-align: center; width: 100%;">
+                        <span style="font-weight: 700; color: #334155;" id="announcement-author">ระบบ</span>
+                        <span id="announcement-date">กำลังโหลดวันที่...</span>
+                        <span style="color: #94a3b8;" id="announcement-relative-time">โพสต์แล้ว --</span>
+                        <span class="badge badge-pending" id="announcement-outdated-badge" style="display: none; padding: 0.2rem 0.6rem; font-size: 0.85rem; font-weight: 600; background: var(--status-pending-bg) !important; color: var(--status-pending) !important; border: 1px solid var(--status-pending) !important; border-radius: 6px;">อาจจะเก่าไปแล้ว</span>
+                    </div>
+
+                    <!-- Centered Toggle Control Buttons -->
+                    <div style="display: flex; gap: 0.75rem; justify-content: center; margin-top: 0.5rem; flex-wrap: wrap; width: 100%;" id="hero-actions-container">
+                        <button class="btn-toggle-action" id="toggle-update-btn">อัปเดตประกาศ</button>
+                    </div>
+                </div>
+
+                <!-- Update Form Container (Toggled inside active card layout) -->
+                <div id="announcement-update-container" class="banner-dropdown-panel" style="display: none;">
+                    <h3 style="margin-bottom: 0.85rem; font-size: 1rem; font-weight: 700; color: #0f172a;">อัปเดตประกาศ</h3>
+                    <form id="announcement-form">
+                        <textarea id="announcement-content" class="announcement-textarea" placeholder="พิมพ์ข้อความประกาศใหม่..." maxlength="500" required style="min-height: 70px; padding: 0.65rem 0.85rem; margin-bottom: 0.85rem; font-size: 0.9rem; line-height: 1.4; border-radius: 10px; border-color: #cbd5e1;"></textarea>
+                        
+                        <div style="display: flex; justify-content: flex-end;">
+                            <button type="submit" class="btn btn-primary" id="post-announcement-btn" style="padding: 0.45rem 1rem; font-size: 0.85rem; font-weight: 600; border-radius: 8px;">อัปเดตประกาศ</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Profile Settings Container (Toggled inside active card layout) -->
+                <div id="profile-settings-container" class="banner-dropdown-panel" style="display: none;">
+                    <h3 style="margin-bottom: 1.25rem; font-size: 1rem; font-weight: 700; color: #0f172a;">การตั้งค่าโปรไฟล์</h3>
+                    <form id="profile-settings-form">
+                        <div style="display: flex; gap: 1.75rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
+                            <!-- Profile Pic Upload Block -->
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 0.75rem; width: 120px;">
+                                <span style="font-size: 0.75rem; color: #64748b; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">รูปภาพ</span>
+                                <div id="settings-profile-pic-preview" style="width: 80px; height: 80px; border-radius: 50%; overflow: hidden; border: 2px dashed #cbd5e1; display: flex; align-items: center; justify-content: center; background: #f8fafc; transition: all 0.2s ease;">
+                                    <span style="font-size: 0.75rem; color: #94a3b8;">ไม่มีรูป</span>
+                                </div>
+                                <input type="file" id="profile-pic-input" accept="image/png, image/jpeg, image/gif" style="display: none;">
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('profile-pic-input').click()" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; width: 100%; border-radius: 6px;">เลือกรูปภาพ</button>
+                            </div>
+
+                            <!-- User Info Form Inputs -->
+                            <div style="flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 0.85rem;">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="settings-username" class="form-label" style="font-size: 0.8rem; font-weight: 700; color: #475569; margin-bottom: 0.25rem;">ชื่อผู้ใช้</label>
+                                    <input type="text" id="settings-username" class="form-control" required minlength="3" autocomplete="username" style="padding: 0.5rem 0.75rem; font-size: 0.9rem; border-radius: 8px;">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="settings-pin" class="form-label" style="font-size: 0.8rem; font-weight: 700; color: #475569; margin-bottom: 0.25rem;">เปลี่ยน PIN (4-6 หลัก)</label>
+                                    <input type="password" id="settings-pin" class="form-control" pattern="[0-9]*" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="ปล่อยว่างเพื่อใช้รหัสเดิม" style="padding: 0.5rem 0.75rem; font-size: 0.9rem; border-radius: 8px;">
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.35rem;">
+                                    <input type="checkbox" id="settings-enable-bg" style="width: 16px; height: 16px; cursor: pointer;">
+                                    <label for="settings-enable-bg" style="font-size: 0.8rem; font-weight: 700; color: #475569; cursor: pointer; user-select: none;">เปิดใช้งานพื้นหลังที่กำหนดเอง</label>
+                                </div>
+                                
+                                <!-- Custom Background Upload Block inside Profile Settings -->
+                                <div id="settings-bg-upload-section" style="display: none; align-items: center; gap: 1rem; margin-top: 0.25rem; padding: 0.75rem; border: 1px dashed #cbd5e1; border-radius: 10px; background: #f8fafc; text-align: left;">
+                                    <div id="settings-bg-preview" style="width: 60px; height: 40px; border-radius: 6px; border: 1px solid #cbd5e1; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; color: #94a3b8; overflow: hidden;">ไม่มีพื้นหลัง</div>
+                                    <input type="file" id="settings-bg-input" accept="image/png, image/gif" style="display: none;">
+                                    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('settings-bg-input').click()" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;">อัปโหลดพื้นหลัง (PNG/GIF)</button>
+                                    <button type="button" class="btn btn-sm" id="clear-settings-bg-btn" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; color: #ef4444; border-color: rgba(239,68,68,0.2); display: none;">ล้าง</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: flex-end;">
+                            <button type="submit" class="btn btn-primary" id="save-profile-btn" style="padding: 0.45rem 1rem; font-size: 0.85rem; font-weight: 600; border-radius: 8px;">บันทึกโปรไฟล์</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ESTIMATE LOCATION CARD -->
+            <div class="glass-panel" style="padding: 2.5rem 2rem 2rem 2rem; margin-bottom: 1.25rem; display: flex; flex-direction: column; position: relative; border-radius: 24px; border: 1px solid rgba(255,255,255,0.8); box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.08); background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); overflow: hidden;">
+                <div style="position: absolute; top: 1.25rem; left: 1.5rem; font-size: 0.75rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; color: #94a3b8; user-select: none; z-index: 2;">ทายสถานที่</div>
+                
+                <!-- Countdown on the bottom right -->
+                <div style="position: absolute; bottom: 1rem; right: 1.5rem; font-size: 0.75rem; font-weight: 700; color: #6366f1; user-select: none; z-index: 2;" id="estimates-countdown-display">รีเซ็ตใน 5 นาที 00 วินาที</div>
+                
+                <!-- Horizontal Scrolling Domain Cards -->
+                <div id="estimates-list-container" style="display: flex; gap: 0; overflow-x: auto; overflow-y: hidden; padding: 2.5rem 0 2.5rem 0; margin-top: 0.5rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; min-height: 260px; align-items: stretch;">
+                    <div style="font-size: 0.9rem; color: #94a3b8; font-style: italic; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 200px;">ยังไม่มีการทาย. มาเป็นคนแรกกัน!</div>
+                </div>
+                
+                <!-- Estimates submission form -->
+                <form id="estimates-submit-form" style="display: flex; gap: 0.5rem; width: 100%; align-items: center; margin-top: 0.25rem;">
+                    <input type="text" id="estimates-input" placeholder="พิมพ์ชื่อสถานที่ที่คุณทาย..." required maxlength="200" style="flex: 1; padding: 0.5rem 0.85rem; font-size: 0.9rem; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='#6366f1'" onblur="this.style.borderColor='#cbd5e1'">
+                    <button type="submit" class="btn btn-primary btn-sm" id="estimates-submit-btn" style="padding: 0.5rem 1rem; font-size: 0.85rem; border-radius: 8px; font-weight: 600; flex-shrink: 0; background: linear-gradient(135deg, #4f46e5, #7c3aed); border-color: transparent;">ส่ง</button>
+                </form>
+            </div>
+
+            <!-- FREE FOR ALL CARD -->
+            <div class="glass-panel" style="padding: 2.5rem 2rem; margin-bottom: 1.25rem; display: flex; flex-direction: column; position: relative; border-radius: 24px; border: 1px solid rgba(255,255,255,0.8); box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.08); background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px);">
+                <div style="position: absolute; top: 1.25rem; left: 1.5rem; font-size: 0.75rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; color: #94a3b8; user-select: none;">กระดานอิสระ</div>
+                <div style="position: absolute; bottom: 1rem; right: 1.5rem; font-size: 0.75rem; font-weight: 700; color: #6366f1; user-select: none;" id="ffa-countdown-display">รีเซ็ตใน 30 นาที 00 วินาที</div>
+                
+                <div style="width: 100%; margin-top: 1rem;">
+                    <!-- Free For All Messages list -->
+                    <div id="ffa-list-container" style="display: flex; flex-direction: column; gap: 0.65rem; max-height: 250px; overflow-y: auto; padding-right: 0.5rem; margin-bottom: 1.25rem; margin-top: 1.25rem;">
+                        <div style="font-size: 0.9rem; color: #94a3b8; font-style: italic;">ยังไม่มีข้อความ. พิมพ์อะไรก็ได้ด้านล่าง!</div>
+                    </div>
+                    
+                    <!-- Free For All submission form -->
+                    <form id="ffa-submit-form" style="display: flex; gap: 0.5rem; width: 100%; align-items: center;">
+                        <input type="text" id="ffa-input" placeholder="พิมพ์ข้อความ..." required maxlength="300" style="flex: 1; padding: 0.5rem 0.85rem; font-size: 0.9rem; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='#4f46e5'" onblur="this.style.borderColor='#cbd5e1'">
+                        <button type="submit" class="btn btn-primary btn-sm" id="ffa-submit-btn" style="padding: 0.5rem 1rem; font-size: 0.85rem; border-radius: 8px; font-weight: 600; flex-shrink: 0;">ส่ง</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/dashboard.js"></script>
+    <script>
+        // Check session validity for role 'user', else redirect to login
+        protectPage('user', '/');
+
+        let activeAnnouncementCreatedAt = null;
+        window.tempProfilePicBase64 = null;
+        window.tempAnnouncementBgBase64 = null;
+        window.currentBgImage = null;
+        let userEnableBg = false;
+
+        // Page logic
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = await fetchUserProfile();
+            if (!user) return; // protectPage will handle redirection
+
+            // Populate DOM header profile
+            document.getElementById('nav-username').textContent = user.username;
+            const profilePicContainer = document.getElementById('nav-profile-pic-container');
+            if (user.profilePic) {
+                profilePicContainer.innerHTML = `<img src="${user.profilePic}" style="width: 100%; height: 100%; object-fit: cover;">`;
+            } else {
+                profilePicContainer.innerHTML = `<div class="avatar" id="nav-avatar" style="width: 100%; height: 100%; border-radius: 0; font-size: 0.75rem; font-weight: 700;">${user.username.substring(0, 2).toUpperCase()}</div>`;
+            }
+
+            // Populate settings fields
+            document.getElementById('settings-username').value = user.username;
+            if (user.profilePic) {
+                document.getElementById('settings-profile-pic-preview').innerHTML = `<img src="${user.profilePic}" style="width: 100%; height: 100%; object-fit: cover;">`;
+                window.tempProfilePicBase64 = user.profilePic;
+            }
+
+            // Populate background settings checkbox & toggle panel visible state
+            userEnableBg = !!user.enableBg;
+            const bgToggle = document.getElementById('settings-enable-bg');
+            bgToggle.checked = userEnableBg;
+            document.getElementById('settings-bg-upload-section').style.display = userEnableBg ? 'flex' : 'none';
+            if (user.bgImage) {
+                document.getElementById('settings-bg-preview').innerHTML = `<img src="${user.bgImage}" style="width: 100%; height: 100%; object-fit: cover;">`;
+                window.tempAnnouncementBgBase64 = user.bgImage;
+                document.getElementById('clear-settings-bg-btn').style.display = 'inline-block';
+            }
+
+            // Bind checkbox visibility trigger
+            bgToggle.addEventListener('change', (e) => {
+                document.getElementById('settings-bg-upload-section').style.display = e.target.checked ? 'flex' : 'none';
+            });
+
+            // Subscribe to real-time announcement stream updates
+            const sse = new EventSource('/api/announcements/stream');
+            sse.onmessage = (event) => {
+                try {
+                    const data = JSON.parse(event.data);
+                    
+                    // Handle initial state setup
+                    if (data.type === 'init') {
+                        if (data.announcement) renderAnnouncementUI(data.announcement);
+                        if (data.estimates) renderEstimatesUI(data.estimates, data.secondsLeft);
+                        if (data.freeForAll) renderFreeForAllUI(data.freeForAll, data.ffaSecondsLeft);
+                        return;
+                    }
+                    
+                    // Handle specific item updates
+                    if (data.type === 'announcement' || (data.announcement && !data.type)) {
+                        renderAnnouncementUI(data.announcement);
+                    } else if (data.type === 'estimates') {
+                        renderEstimatesUI(data.estimates, data.secondsLeft);
+                    } else if (data.type === 'freeForAll') {
+                        renderFreeForAllUI(data.messages, data.secondsLeft);
+                    }
+                } catch (err) {
+                    console.error('Error handling SSE stream update:', err);
+                }
+            };
+
+            function renderAnnouncementUI(ann) {
+                document.getElementById('announcement-display').textContent = ann.content;
+                document.getElementById('announcement-author').textContent = ann.username;
+                
+                // Display poster profile pic dynamically
+                const posterPicContainer = document.getElementById('announcement-poster-pic-container');
+                if (ann.profilePic) {
+                    posterPicContainer.innerHTML = `<img src="${ann.profilePic}" style="width: 100%; height: 100%; object-fit: cover;">`;
+                } else {
+                    posterPicContainer.innerHTML = `<div class="avatar" id="announcement-poster-avatar" style="width: 100%; height: 100%; border-radius: 0; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; font-weight: 700; background: var(--accent-gradient);">${ann.username.substring(0, 2).toUpperCase()}</div>`;
+                }
+
+                // Handle Custom Background Rendering
+                const heroCard = document.querySelector('.user-hero');
+                
+                if (ann.bgImage) {
+                    window.currentBgImage = ann.bgImage;
+                    heroCard.classList.add('has-custom-bg');
+                    
+                    // Apply style only if not manually disabled by clicking
+                    if (!heroCard.classList.contains('bg-disabled')) {
+                        heroCard.style.backgroundImage = `url(${ann.bgImage})`;
+                        heroCard.style.backgroundSize = 'cover';
+                        heroCard.style.backgroundPosition = 'center';
+                        heroCard.style.backgroundRepeat = 'no-repeat';
+                    }
+                } else {
+                    window.currentBgImage = null;
+                    heroCard.classList.remove('has-custom-bg');
+                    heroCard.classList.remove('bg-disabled');
+                    
+                    // Restore defaults
+                    heroCard.style.backgroundImage = 'none';
+                    heroCard.style.backgroundSize = '';
+                    heroCard.style.backgroundPosition = '';
+                    heroCard.style.backgroundRepeat = '';
+                }
+
+                const dateObj = new Date(ann.createdAt);
+                activeAnnouncementCreatedAt = dateObj;
+
+                const dateStr = dateObj.toLocaleDateString(undefined, {
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                document.getElementById('announcement-date').textContent = `- ${dateStr}`;
+                updateRelativeTimeDisplay();
+            }
+
+            // Bind toggle buttons
+            const updateContainer = document.getElementById('announcement-update-container');
+            const settingsContainer = document.getElementById('profile-settings-container');
+
+            const toggleUpdateBtn = document.getElementById('toggle-update-btn');
+            const toggleSettingsBtn = document.getElementById('toggle-settings-btn');
+
+            toggleUpdateBtn.addEventListener('click', () => {
+                const isHidden = updateContainer.style.display === 'none';
+                updateContainer.style.display = isHidden ? 'block' : 'none';
+                toggleUpdateBtn.classList.toggle('active', isHidden);
+                
+                // Close other container
+                settingsContainer.style.display = 'none';
+                toggleSettingsBtn.classList.remove('active');
+            });
+
+            toggleSettingsBtn.addEventListener('click', () => {
+                const isHidden = settingsContainer.style.display === 'none';
+                settingsContainer.style.display = isHidden ? 'block' : 'none';
+                toggleSettingsBtn.classList.toggle('active', isHidden);
+                
+                // Close other container
+                updateContainer.style.display = 'none';
+                toggleUpdateBtn.classList.remove('active');
+            });
+
+            // Bind click-to-disable background trigger
+            const heroCard = document.querySelector('.user-hero');
+            heroCard.addEventListener('click', (e) => {
+                // Ignore clicks on control forms/buttons
+                if (e.target.closest('button') || e.target.closest('form') || e.target.closest('textarea') || e.target.closest('input')) {
+                    return;
+                }
+                
+                if (heroCard.classList.contains('has-custom-bg') && window.currentBgImage) {
+                    heroCard.classList.toggle('bg-disabled');
+                    
+                    if (heroCard.classList.contains('bg-disabled')) {
+                        // Change back to white
+                        heroCard.style.backgroundImage = 'none';
+                        heroCard.style.background = '#ffffff';
+                    } else {
+                        // Restore image
+                        heroCard.style.backgroundImage = `url(${window.currentBgImage})`;
+                        heroCard.style.backgroundSize = 'cover';
+                        heroCard.style.backgroundPosition = 'center';
+                        heroCard.style.backgroundRepeat = 'no-repeat';
+                    }
+                }
+            });
+
+            // Bind profile picture file selector
+            document.getElementById('profile-pic-input').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    if (!['image/png', 'image/jpeg', 'image/gif'].includes(file.type)) {
+                        showToast('ประเภทไฟล์ไม่ถูกต้อง. อนุญาตเฉพาะ PNG, JPG และ GIF เท่านั้น', 'error');
+                        return;
+                    }
+                    
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        const base64String = event.target.result;
+                        document.getElementById('settings-profile-pic-preview').innerHTML = `<img src="${base64String}" style="width: 100%; height: 100%; object-fit: cover;">`;
+                        window.tempProfilePicBase64 = base64String;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Bind settings background file selector
+            document.getElementById('settings-bg-input').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    if (!['image/png', 'image/gif'].includes(file.type)) {
+                        showToast('ประเภทพื้นหลังไม่ถูกต้อง. อนุญาตเฉพาะ PNG และ GIF เท่านั้น', 'error');
+                        return;
+                    }
+                    
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        const base64String = event.target.result;
+                        document.getElementById('settings-bg-preview').innerHTML = `<img src="${base64String}" style="width: 100%; height: 100%; object-fit: cover;">`;
+                        window.tempAnnouncementBgBase64 = base64String;
+                        document.getElementById('clear-settings-bg-btn').style.display = 'inline-block';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Bind clear settings background button
+            document.getElementById('clear-settings-bg-btn').addEventListener('click', () => {
+                window.tempAnnouncementBgBase64 = null;
+                document.getElementById('settings-bg-preview').innerHTML = 'ไม่มีพื้นหลัง';
+                document.getElementById('settings-bg-input').value = '';
+                document.getElementById('clear-settings-bg-btn').style.display = 'none';
+            });
+
+            // Handle Profile settings save
+            document.getElementById('profile-settings-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const username = document.getElementById('settings-username').value.trim();
+                const pin = document.getElementById('settings-pin').value;
+                const enableBgVal = document.getElementById('settings-enable-bg').checked;
+                const saveBtn = document.getElementById('save-profile-btn');
+                
+                const payload = { 
+                    username, 
+                    enableBg: enableBgVal,
+                    profilePic: window.tempProfilePicBase64,
+                    bgImage: window.tempAnnouncementBgBase64
+                };
+                
+                if (pin) {
+                    if (!/^\d{4,6}$/.test(pin)) {
+                        showToast('PIN ต้องเป็นตัวเลขและมีความยาว 4 ถึง 6 หลัก', 'error');
+                        return;
+                    }
+                    payload.password = pin;
+                }
+                
+                saveBtn.disabled = true;
+                saveBtn.textContent = 'กำลังบันทึก...';
+                
+                try {
+                    const response = await fetch('/api/profile', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await response.json();
+                    if (response.ok && data.success) {
+                        showToast('บันทึกโปรไฟล์สำเร็จ!', 'success');
+                        document.getElementById('settings-pin').value = '';
+                        document.getElementById('nav-username').textContent = data.user.username;
+                        
+                        const navPicContainer = document.getElementById('nav-profile-pic-container');
+                        if (data.user.profilePic) {
+                            navPicContainer.innerHTML = `<img src="${data.user.profilePic}" style="width: 100%; height: 100%; object-fit: cover;">`;
+                        } else {
+                            navPicContainer.innerHTML = `<div class="avatar" id="nav-avatar" style="width: 100%; height: 100%; border-radius: 0; font-size: 0.75rem; font-weight: 700;">${data.user.username.substring(0, 2).toUpperCase()}</div>`;
+                        }
+
+                        // Sync local background config states
+                        userEnableBg = !!data.user.enableBg;
+                        document.getElementById('settings-bg-upload-section').style.display = userEnableBg ? 'flex' : 'none';
+                        
+                        // Close settings container
+                        settingsContainer.style.display = 'none';
+                        toggleSettingsBtn.classList.remove('active');
+                    } else {
+                        showToast(data.message || 'บันทึกการตั้งค่าล้มเหลว', 'error');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    showToast('เกิดข้อผิดพลาดในการบันทึกโปรไฟล์', 'error');
+                } finally {
+                    saveBtn.disabled = false;
+                    saveBtn.textContent = 'บันทึกโปรไฟล์';
+                }
+            });
+
+            // Handle Announcement Posting / Update
+            document.getElementById('announcement-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const contentInput = document.getElementById('announcement-content');
+                const submitBtn = document.getElementById('post-announcement-btn');
+                const content = contentInput.value;
+
+                if (!content.trim()) return;
+
+                const payload = { 
+                    content: content
+                };
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'กำลังอัปเดต...';
+
+                try {
+                    const response = await fetch('/api/announcements', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await response.json();
+
+                    if (response.ok && data.success) {
+                        contentInput.value = '';
+                        showToast('อัปเดตประกาศสำเร็จ!', 'success');
+
+                        // Close update container
+                        updateContainer.style.display = 'none';
+                        toggleUpdateBtn.classList.remove('active');
+                    } else {
+                        showToast(data.message || 'ล้มเหลวในการอัปเดตประกาศ', 'error');
+                    }
+                } catch (err) {
+                    console.error('Error updating announcement:', err);
+                    showToast('เกิดข้อผิดพลาดในการอัปเดตประกาศ', 'error');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'อัปเดตประกาศ';
+                }
+            });
+
+            // Handle Logout
+            document.getElementById('logout-btn').addEventListener('click', async () => {
+                const success = await handleLogout();
+                if (success) {
+                    window.location.href = '/';
+                } else {
+                    showToast('ออกจากระบบล้มเหลว โปรดลองอีกครั้ง', 'error');
+                }
+            });
+
+            // Handle Estimates form submission
+            document.getElementById('estimates-submit-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const input = document.getElementById('estimates-input');
+                const submitBtn = document.getElementById('estimates-submit-btn');
+                const text = input.value;
+                if (!text.trim()) return;
+
+                submitBtn.disabled = true;
+                try {
+                    const res = await fetch('/api/estimates', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ text })
+                    });
+                    const data = await res.json();
+                    if (res.ok && data.success) {
+                        input.value = '';
+                    } else {
+                        showToast(data.message || 'ส่งคำทายล้มเหลว', 'error');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    showToast('เกิดข้อผิดพลาดในการส่งคำทาย', 'error');
+                } finally {
+                    submitBtn.disabled = false;
+                }
+            });
+
+            // Handle Free For All form submission
+            document.getElementById('ffa-submit-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const input = document.getElementById('ffa-input');
+                const submitBtn = document.getElementById('ffa-submit-btn');
+                const text = input.value;
+                if (!text.trim()) return;
+
+                submitBtn.disabled = true;
+                try {
+                    const res = await fetch('/api/free-for-all', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ text })
+                    });
+                    const data = await res.json();
+                    if (res.ok && data.success) {
+                        input.value = '';
+                    } else {
+                        showToast(data.message || 'ส่งข้อความล้มเหลว', 'error');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    showToast('เกิดข้อผิดพลาดในการโพสต์ข้อความ', 'error');
+                } finally {
+                    submitBtn.disabled = false;
+                }
+            });
+
+            // Periodically refresh relative dates
+            setInterval(updateRelativeTimeDisplay, 10000);
+        });
+
+        // Global functions for list rendering
+        // Track which guess cards the user has clicked to disable bg
+        const disabledGuessBgs = new Set();
+        let lastEstimatesJson = '';
+
+        function renderEstimatesUI(list, secondsLeft) {
+            // Update Countdown Display
+            const countdownEl = document.getElementById('estimates-countdown-display');
+            if (countdownEl) {
+                const mins = Math.floor(secondsLeft / 60);
+                const secs = secondsLeft % 60;
+                countdownEl.textContent = `รีเซ็ตใน ${mins} นาที ${secs.toString().padStart(2, '0')} วินาที`;
+            }
+
+            const container = document.getElementById('estimates-list-container');
+            if (!container) return;
+
+            // Only re-render cards if the list data actually changed
+            const listJson = JSON.stringify(list);
+            if (listJson === lastEstimatesJson) return;
+            lastEstimatesJson = listJson;
+
+            if (!list || list.length === 0) {
+                container.innerHTML = `<div style="font-size: 0.9rem; color: #94a3b8; font-style: italic; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 200px;">ยังไม่มีการทาย. มาเป็นคนแรกกัน!</div>`;
+                disabledGuessBgs.clear();
+                return;
+            }
+
+            const currentUser = document.getElementById('nav-username').textContent;
+            container.innerHTML = list.map((item, index) => {
+                const isAuthor = item.username === currentUser;
+                const deleteBtn = isAuthor ? `<button class="domain-delete-btn" onclick="event.stopPropagation(); deleteEstimate('${item.id}')">×</button>` : '';
+                const hasBg = item.bgImage ? 'has-bg' : '';
+                const bgStyle = item.bgImage ? `background-image: url(${item.bgImage});` : '';
+                const isDisabled = disabledGuessBgs.has(item.id) ? 'bg-disabled' : '';
+                
+                // Avatar content
+                const avatarContent = item.profilePic 
+                    ? `<img src="${item.profilePic}" alt="${escapeHtml(item.username)}">`
+                    : escapeHtml(item.username.substring(0, 2).toUpperCase());
+
+                const clickHandler = item.bgImage ? `onclick="toggleGuessBg(this, '${item.id}')"` : '';
+
+                return `
+                    <div class="domain-card ${hasBg} ${isDisabled}" style="${bgStyle}" ${clickHandler} data-id="${item.id}">
+                        ${deleteBtn}
+                        <div class="domain-card-content">
+                            <div class="domain-avatar">${avatarContent}</div>
+                            <div class="domain-username">@${escapeHtml(item.username)}</div>
+                            <div class="domain-location-text">${escapeHtml(item.text)}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.toggleGuessBg = function(el, id) {
+            el.classList.toggle('bg-disabled');
+            if (disabledGuessBgs.has(id)) {
+                disabledGuessBgs.delete(id);
+            } else {
+                disabledGuessBgs.add(id);
+            }
+        };
+
+        function renderFreeForAllUI(list, secondsLeft) {
+            // Update FFA Countdown Display
+            if (secondsLeft !== undefined) {
+                const countdownEl = document.getElementById('ffa-countdown-display');
+                if (countdownEl) {
+                    const mins = Math.floor(secondsLeft / 60);
+                    const secs = secondsLeft % 60;
+                    countdownEl.textContent = `รีเซ็ตใน ${mins} นาที ${secs.toString().padStart(2, '0')} วินาที`;
+                }
+            }
+
+            const container = document.getElementById('ffa-list-container');
+            if (!container) return;
+
+            if (!list || list.length === 0) {
+                container.innerHTML = `<div style="font-size: 0.9rem; color: #94a3b8; font-style: italic;">ยังไม่มีข้อความ. พิมพ์อะไรก็ได้ด้านล่าง!</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(item => `
+                <div style="background: #ffffff; border: 1px solid #e2e8f0; padding: 0.5rem 0.75rem; border-radius: 10px; font-size: 0.9rem; box-shadow: 0 1px 2px rgba(0,0,0,0.01); word-break: break-word; text-align: left;">
+                    <span style="font-weight: 700; color: #475569; margin-right: 0.45rem;">@${escapeHtml(item.username)}:</span>
+                    <span style="color: #334155;">${escapeHtml(item.text)}</span>
+                </div>
+            `).join('');
+            
+            // Auto scroll to latest chats
+            container.scrollTop = container.scrollHeight;
+        }
+
+        window.deleteEstimate = async (id) => {
+            try {
+                const res = await fetch(`/api/estimates/${id}`, { method: 'DELETE' });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    showToast(data.message || 'Failed to delete estimate', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Connection error deleting estimate.', 'error');
+            }
+        };
+
+        function updateRelativeTimeDisplay() {
+            if (!activeAnnouncementCreatedAt) return;
+            
+            const diffMs = Date.now() - activeAnnouncementCreatedAt.getTime();
+            const diffMins = Math.floor(diffMs / 60000);
+            
+            const relativeTimeEl = document.getElementById('announcement-relative-time');
+            const outdatedBadge = document.getElementById('announcement-outdated-badge');
+            
+            if (diffMins < 0) {
+                relativeTimeEl.textContent = '(Posted just now)';
+                outdatedBadge.style.display = 'none';
+            } else if (diffMins < 60) {
+                relativeTimeEl.textContent = `(Posted ${diffMins} minute${diffMins !== 1 ? 's' : ''} ago)`;
+                outdatedBadge.style.display = 'none';
+            } else {
+                const diffHours = Math.floor(diffMins / 60);
+                relativeTimeEl.textContent = `(Posted ${diffHours} hour${diffHours !== 1 ? 's' : ''} ago)`;
+                outdatedBadge.style.display = 'inline-block';
+            }
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.innerText = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

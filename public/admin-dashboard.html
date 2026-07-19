@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Secure Terminal</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="admin-theme">
+    <div class="toast-container" id="toast-container"></div>
+
+    <div class="dashboard-container">
+        <!-- Header Navigation -->
+        <nav class="dash-nav">
+            <div class="logo">
+                Admin Command Center
+            </div>
+            <div class="nav-actions">
+                <div class="user-profile">
+                    <div class="avatar">A</div>
+                    <span class="username" id="admin-username">Admin</span>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="logout-btn">Log Out</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dash-content">
+            
+            <!-- System Controls -->
+            <div class="glass-panel" style="margin-bottom: 2rem; padding: 1.25rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <div>
+                        <h4 style="margin: 0; font-size: 1rem; color: var(--text-primary); text-align: left;">Auto-Approve Registrations</h4>
+                        <p style="margin: 0.2rem 0 0 0; font-size: 0.8rem; color: var(--text-muted); text-align: left;">When enabled, new users are instantly approved upon registration.</p>
+                    </div>
+                </div>
+                <div>
+                    <label class="switch-container" style="display: inline-flex; align-items: center; cursor: pointer; gap: 0.5rem; user-select: none;">
+                        <input type="checkbox" id="auto-approve-toggle" style="width: 18px; height: 18px; cursor: pointer;">
+                        <span style="font-size: 0.9rem; font-weight: 600; color: var(--text-secondary);" id="auto-approve-toggle-label">Disabled</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Statistics Overview -->
+            <div class="stats-grid">
+                <div class="glass-panel stat-card">
+                    <span class="stat-title">Total Users</span>
+                    <span class="stat-val" id="stat-total">0</span>
+                    <span class="stat-desc">Registered accounts</span>
+                </div>
+                <div class="glass-panel stat-card" style="border-left: 3px solid var(--status-pending);">
+                    <span class="stat-title" style="color: var(--status-pending);">Pending Review</span>
+                    <span class="stat-val" id="stat-pending" style="color: var(--status-pending);">0</span>
+                    <span class="stat-desc">Awaiting authorization</span>
+                </div>
+                <div class="glass-panel stat-card" style="border-left: 3px solid var(--status-approved);">
+                    <span class="stat-title" style="color: var(--status-approved);">Approved</span>
+                    <span class="stat-val" id="stat-approved" style="color: var(--status-approved);">0</span>
+                    <span class="stat-desc">Authorized to login</span>
+                </div>
+                <div class="glass-panel stat-card" style="border-left: 3px solid var(--status-rejected);">
+                    <span class="stat-title" style="color: var(--status-rejected);">Rejected</span>
+                    <span class="stat-val" id="stat-rejected" style="color: var(--status-rejected);">0</span>
+                    <span class="stat-desc">Access denied</span>
+                </div>
+            </div>
+
+            <!-- Table Panel -->
+            <div class="glass-panel" style="padding: 1.5rem;">
+                
+                <!-- Table Controls -->
+                <div class="table-controls">
+                    <div class="search-box">
+                        <input type="text" id="search-input" class="form-control search-input" placeholder="Search by username...">
+                    </div>
+                    <div class="filter-group">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="approved">Approved</button>
+                        <button class="filter-btn" data-filter="rejected">Rejected</button>
+                    </div>
+                </div>
+
+                <!-- Responsive Table -->
+                <div class="table-responsive">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Registered Date</th>
+                                <th>Status</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <tr>
+                                <td colspan="4" class="empty-state">
+                                    <p>Retrieving user database...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <!-- Announcement Board Section (Admin Moderation) -->
+            <div class="glass-panel" style="margin-top: 2.5rem; padding: 2rem;">
+                <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--card-border); padding-bottom: 0.5rem;">Announcement Bulletin Control</h3>
+                
+                <!-- Current active announcement card (inline formatting) -->
+                <div class="glass-panel" style="padding: 1.25rem 1.5rem; background: #f8fafc; margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                    <p style="font-size: 1.05rem; color: var(--text-primary); margin: 0; font-weight: 500; text-align: left;">
+                        Active Bulletin: <span id="active-announcement-display" style="word-break: break-word;">Loading...</span>
+                        <span style="font-size: 0.85rem; color: var(--text-secondary); margin-left: 0.5rem;" id="active-announcement-meta">(Posted by: System)</span>
+                    </p>
+                    <div style="display: flex; gap: 0.75rem;">
+                        <button class="btn btn-danger btn-sm" id="clear-announcement-btn">Clear Announcement</button>
+                    </div>
+                </div>
+
+                <!-- Post Form -->
+                <div style="border: 1px solid var(--card-border); border-radius: 12px; padding: 1.25rem;">
+                    <h4 style="margin-bottom: 0.75rem; font-size: 0.95rem; color: var(--text-primary);">Update Bulletin (Overwrites current message)</h4>
+                    <form id="announcement-form">
+                        <textarea id="announcement-content" class="announcement-textarea" placeholder="Post a public notice or announcement..." maxlength="500" required style="min-height: 100px;"></textarea>
+                        <div style="display: flex; justify-content: flex-end;">
+                            <button type="submit" class="btn btn-admin btn-sm" id="post-announcement-btn">Update Announcement</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Estimates Admin Controls -->
+            <div class="glass-panel" style="margin-top: 2.5rem; padding: 2rem;">
+                <h3 style="margin-bottom: 1rem; border-bottom: 1px solid var(--card-border); padding-bottom: 0.5rem;">Estimate Location Control</h3>
+                <div class="glass-panel" style="padding: 1.25rem 1.5rem; background: #f8fafc; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                    <div style="text-align: left;">
+                        <p style="margin: 0; font-size: 1rem; font-weight: 500; color: var(--text-primary);">Active Guesses: <span id="admin-estimates-count">0</span></p>
+                        <p style="margin: 0.2rem 0 0 0; font-size: 0.8rem; color: var(--text-muted);">Timer: <span id="admin-estimates-timer">--</span></p>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem;">
+                        <button class="btn btn-danger btn-sm" id="admin-clear-estimates-btn">Clear All Guesses</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Free For All Admin Controls -->
+            <div class="glass-panel" style="margin-top: 2.5rem; padding: 2rem;">
+                <h3 style="margin-bottom: 1rem; border-bottom: 1px solid var(--card-border); padding-bottom: 0.5rem;">Free For All Control</h3>
+                <div class="glass-panel" style="padding: 1.25rem 1.5rem; background: #f8fafc; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                    <div style="text-align: left;">
+                        <p style="margin: 0; font-size: 1rem; font-weight: 500; color: var(--text-primary);">Active Messages: <span id="admin-ffa-count">0</span></p>
+                        <p style="margin: 0.2rem 0 0 0; font-size: 0.8rem; color: var(--text-muted);">Timer: <span id="admin-ffa-timer">--</span></p>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem;">
+                        <button class="btn btn-danger btn-sm" id="admin-clear-ffa-btn">Clear All Messages</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Edit User Modal -->
+    <div id="edit-user-modal" class="modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+        <div class="glass-panel" style="width: 100%; max-width: 400px; padding: 2rem; position: relative;">
+            <h3 style="margin-bottom: 1.5rem;">Edit User Profile</h3>
+            <button onclick="closeEditModal()" style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted);">&times;</button>
+            <form id="edit-user-form">
+                <input type="hidden" id="edit-user-id">
+                
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Username</label>
+                    <input type="text" id="edit-user-username" class="form-control" style="width: 100%;">
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">New PIN (Leave blank to keep current)</label>
+                    <input type="password" id="edit-user-pin" class="form-control" style="width: 100%;" placeholder="e.g. 1234">
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Profile Picture URL</label>
+                    <input type="text" id="edit-user-pic" class="form-control" style="width: 100%;" placeholder="https://...">
+                </div>
+                
+                <div style="display: flex; justify-content: flex-end; gap: 1rem;">
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+                    <button type="submit" class="btn btn-admin">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/dashboard.js"></script>
+    <script src="/js/admin.js"></script>
+    <script>
+        // Restrict this page to the 'admin' role
+        protectPage('admin', '/admin-login.html');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Setup logout trigger
+            document.getElementById('logout-btn').addEventListener('click', async () => {
+                const success = await handleLogout();
+                if (success) {
+                    window.location.href = '/admin-login.html';
+                } else {
+                    showToast('Log out failed. Please try again.', 'error');
+                }
+            });
+
+            // Load and initialize user table & statistics
+            initAdminDashboard();
+        });
+
+        // Edit Modal functions
+        function closeEditModal() {
+            document.getElementById('edit-user-modal').style.display = 'none';
+            document.getElementById('edit-user-form').reset();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "559029325247",
+    "project_id": "auramonster6767-7a5e1",
+    "storage_bucket": "auramonster6767-7a5e1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:559029325247:android:78de9055a26d3d6057e50a",
+        "android_client_info": {
+          "package_name": "com.auramonster.adminapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCSsTzFDbMubq58ZKKjH-OvupMCMTubSTw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:559029325247:android:ccf45549e97b156557e50a",
+        "android_client_info": {
+          "package_name": "com.auramonster.userapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCSsTzFDbMubq58ZKKjH-OvupMCMTubSTw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:559029325247:android:df453dbd46c68c2257e50a",
+        "android_client_info": {
+          "package_name": "dev.aura.monster67"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCSsTzFDbMubq58ZKKjH-OvupMCMTubSTw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
